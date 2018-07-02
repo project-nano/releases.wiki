@@ -1,1 +1,1 @@
-Welcome to the releases wiki!
+Welcome to Nano wiki!
