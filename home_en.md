@@ -1,1 +1,0 @@
-# English home page for nano wiki
