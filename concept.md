@@ -60,11 +60,6 @@ _Remember to add an available resource node before creating any instances._
 
 ![Modules](https://github.com/project-nano/releases/blob/master/wiki/media/nano_modules.png)
 
-
-**FrontEnd**：基于Core的API接口，通过Web端管理Nano平台的服务模块，用户也可以根据自己需求定义和调整前端页面。s
-
-每个模块是一个可以独立起停的进程，各模块可以全部运行在同一个服务器，也可以分布在多台服务器上协同工作，但是同一个模块在一个服务器上只能有一个运行的实例。
-
 The Nano has different modules, and the current version (v 0.1) contains three modules:
 
 **Core**: The main module is responsible for managing cluster resources, instance allocation, and providing REST interfaces to the front end. The current version also embeds an image server (which may strip separately) to provide features of media images and disk images.
