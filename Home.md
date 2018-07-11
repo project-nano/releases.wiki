@@ -18,6 +18,8 @@ Visit english version：[[English]]
 
 官网: [https://nanos.cloud](https://nanos.cloud)
 
+Git库地址: [https://github.com/project-nano/releases](https://github.com/project-nano/releases)
+
 QQ群：Nano Cloud(819161083)
 
 Gitter讨论组： [https://gitter.im/project-nano](https://gitter.im/project-nano)
