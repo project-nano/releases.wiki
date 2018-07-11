@@ -42,23 +42,28 @@ Multicast port: 5599
 
 Users can modify the default parameters during setup or module configuration to adapt to their environment or build multiple Nano clusters.
 
-通讯域的发现和组网通过组播协议来实现。
+The discovery and networking of the communication domain implement by the multicast protocol.
 
-当用户设置好组播地址和端口并启动模块后，模块会构建两个组播通道，Core模块作为桩(Stub)监听用户设置的通讯域地址，比如224.0.0.226:5599，其他模块（比如Cell）作为发信者(pinger)会在 组播地址:(_组播端口 - 1_) 上监听桩的组播响应，比如224.0.0.226:5598。
+After the user sets up the multicast address and port and starts the module, the module will construct two multicast channels. The Core module listens at the domain address as the stub channel, like 224.0.0.226:5599. Other modules, such as Cell, work as a pinger receiving stub response on the same address, but with the port ( multicast port - 1), like 224.0.0.226:5598.
 
 ![domain discovery](https://github.com/project-nano/releases/blob/master/wiki/media/domain_discovery.png)
 
-组建Nano集群时，**应当首先启动Core模块**，Core模块初次时会检查本地网络设备，选择一个有网络可用的网卡作为监听设备，在上面监听组播地址和模块通讯端口。如果Core模块所在服务器有多个已连接网络的网卡设备，Core模块会提示用户选择用来做内网通讯的网段作为自己的监听地址。比如一台物理服务器有两张网卡，一张使用ip 59.36.83.74连接公网，一张使用ip 172.16.6.3连接内部网络，请选择172.16.6.3作为监听地址。
+**Start the core module first** when startup your Nano cluster.the Core will check the local network device for the first time, choose a network interface with network available as the listening device, and listen to the multicast address and communication port. 
 
-Core成功启动之后，当使用相同通讯域的模块（比如Cell）启动时，会首先向组播的Stub通道发送查询报文，Core的监听到该查询报文后，会将Core的模块通讯地址应答给请求者；请求者在Pinger通道上监听到应答请求，获取到Core的通讯地址，然后在本服务器选择相同网段的网络设备启动通讯服务，并尝试连接Core模块开始工作。
+If multiple network devices available, the Core will prompt to choose the device suitable for intranet communication. For example, a physical server has two network interfaces, one uses IP 59.36.83.74 to connect to the public network, and one uses IP 172.16.6.3 to connect to the internal network. Please select 172.16.6.3 as the listening address.
+
+When a module (such as the Cell) starts after The Core, it will first send a query message to the stub channel. The Core receives the query, then reply self-address to the pinger. The pinger using the echo message received to determine own address, then start service and attempts to connect the Core module.
 
 ### Communication between modules
 
-Nano集群内部模块之间通讯使用基于UDP的可靠传输协议，为了保障集群可用性，减少人工配置故障，所有网络地址和端口都由模块自动选择、分配和组网，无需人工干预。Nano模块启动后，会在UDP 5600~5800端口范围内寻找可用端口，建立服务并且与其他模块通讯；模块启动时，Nano的基础框架会根据模块类别和所在服务器MAC地址，为模块分配一个形如Cell_000c29987ded的模块名，用于在系统中标识和区别；只要网络设备不发生变化，在同一台服务器上反复安装启动，都会保持同一个模块名称。
+The communication between the internal modules of the Nano cluster uses a reliable transmission protocol based on UDP. All addresses and ports of Nano modules automatically select to ensure availability and reduce configuration failures. The module will find available ports in the range of UDP 5600~5800 ports after start, establish communication with other modules. 
 
+Nano's framework will assign a module name according to the module category and the MAC address of the server. The module name of Cell_000c29987ded use as identification in the system, module always get the same name as long as the network device does not change in the current server.
 
 ## Image Transportation
 
 ![Image Transportation](https://github.com/project-nano/releases/blob/master/wiki/media/image_transport.png)
 
-为了保障数据安全，防护数据泄露和破坏，Nano内部镜像和云主机数据均采用HTTPS传输，默认情况下，Nano安装程序会生成自签名CA证书，并在每个涉及数据传输的服务器上将其设置为可信证书。同时镜像构建和克隆过程中，Nano还会使用数字签名检查最终文件一致性，防范网络故障或者传输异常导致的数据损毁。
+To protect data security, and prevent data leakage or corruption, Nano internal image and instance data are transmitted using HTTPS. 
+
+By default, the Nano installer generates a self-signed CA certificate and deploy on each server. Nano also uses digital signatures to check the consistency of files during the image building and cloning process,  to prevent data corruption caused by the network failure or transmission abnormality.
