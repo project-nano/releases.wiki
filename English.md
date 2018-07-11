@@ -20,6 +20,7 @@
 
 Official Site: [https://nanos.cloud/en-us/](https://nanos.cloud/en-us/)
 
+Git Repository: [https://github.com/project-nano/releases](https://github.com/project-nano/releases)
 
 Gitter group： [https://gitter.im/project-nano](https://gitter.im/project-nano)
 
