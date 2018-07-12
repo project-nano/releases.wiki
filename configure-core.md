@@ -26,13 +26,13 @@ parameters need to configure：
 
 parameters need to configure：
 
-* **TLS root file path**. The default path is "/opt/nano/cert", which should have the certification file and the key file.Files are used to generate the self-signed TLS certificate need by the image server.
+* **TLS root file path**. The default path is "/opt/nano/cert", which should have the certification file and the key file. Files are used to generate the self-signed TLS certificate need by the image server.
 
 The Core module reads the TLS certificate and the secret key from the TLS root path, and generates a self-signed TLS certificate in the current path's cert directory, and saves the certificate location in the image configuration file.
 
 ## Configure Files
 
-The configuration files are saved in the config path of the core module and saved in json format.
+The configuration files are saved in the config path of the core module and saved in JSON format.
 
 ### Domain Configuration
 
@@ -42,11 +42,11 @@ Parameters：
 
 * "**domain**": communicate domain name, string, spaces and special characters are not allowed
 
-* "**group_address**"：multicast address, string in ipv4 format 
+* "**group_address**"：multicast address, string in the IPv4 format 
 
 * "**group_port**": multicast port, integer
 
-* "**listen_address**": listening address of the core service，string in ipv4 format 
+* "**listen_address**": listening address of the core service，string in the IPv4 format  
 
 See [[communicate]] for more details
 
