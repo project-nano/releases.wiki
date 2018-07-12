@@ -40,13 +40,13 @@ Core模块确认TLS根路径之后，会从目标路径读取TLS证书和秘钥�
 
 参数：
 
-"domain"：通讯域名，字符串，不允许空格和特殊字符
+* "domain"：通讯域名，字符串，不允许空格和特殊字符
 
-"group_address"：组播地址，ipv4格式字符串
+* "group_address"：组播地址，ipv4格式字符串
 
-"group_port"：组播端口，整型
+* "group_port"：组播端口，整型
 
-"listen_address"：core监听地址，ipv4格式字符串
+* "listen_address"：core监听地址，ipv4格式字符串
 
 含义详见 [[通讯与组网]]
 
@@ -56,7 +56,7 @@ Core模块确认TLS根路径之后，会从目标路径读取TLS证书和秘钥�
 
 参数：
 
-"port"：REST API监听端口，整型
+* "port"：REST API监听端口，整型
 
 ### 镜像服务配置
 
@@ -64,6 +64,6 @@ Core模块确认TLS根路径之后，会从目标路径读取TLS证书和秘钥�
 
 参数：
 
-"cert_file"：TLS证书文件位置，字符串
+* "cert_file"：TLS证书文件位置，字符串
 
-"key_file"：TLS秘钥文件位置，字符串
+* "key_file"：TLS秘钥文件位置，字符串
