@@ -68,16 +68,6 @@ The Core using domain configurations defined in the previous step. This stage wi
 
 ### FrontEnd Module Installation
 
-FrontEnd模块是一个对外展示和提供Web界面的模块，根据前端用户请求调用后端Core提供的REST API，所以只需要配置自己的服务地址和请求后端的REST API地址即可。需要确认的参数如下：
-
-1. **Web监听地址(Listen Address)**。用户访问Web界面所需要输入的ip地址，同样会由Installer智能选择监听地址推荐给用户。
-
-2. **Web监听端口(Listen Port)**。用户访问Web界面所需要输入的端口号，默认5870。
-
-3. **后端服务地址(Service Address)**。FrontEnd需要调用的Core RESTful API地址，如果前面步骤已经选择了Core模块的监听地址，Installer会直接使用已选择地址，否则会要求用户确认。
-
-4. **后端服务端口(Service Port)**。Core RESTful API的监听端口，默认5850。
-
 The FrontEnd is a module that provides a web GUI for platform management, call backend API when a user requests. 
 Only addresses of own service and the back-end API should configure.
 
@@ -90,23 +80,41 @@ The installer will suggest the proper address for you.
 
 4. **Backend Service Port**. The listening port of the API service, the default is TCP 5850.
 
-### Cell模块安装
+### Cell Module Installation
 
-Installer安装Cell模块时，首先尝试安装自带的依赖RPM包，如果本地安装包失败，则会尝试通过yum网络安装。
+In this phase, the installer installs bundled RPM packages first. If failed, it will try using network source of yum.
 
-Cell承载云主机实例，对于直连模式的云主机，在宿主机上需要配置桥接网络。依赖包安装完成后，Installer会检查是否已经配置好桥接网络_**br0**_。如果已经配置，则跳过桥接网络配置。如果尚未配置，Installer会检查目前可用网络设备清单，如果只有一个网卡，则直接作为桥接对象，如果存在多个网络设备，Installer会要求用户指定其中一个网络设备设置默认网桥。
+Instances running on the cell,  handling the instance network packets require a bridge network.
 
-Installer自动构建网桥前会提示用户输入"yes"进行最终确认，否则会终止安装。
+After packages installed, the Installer checks if the default bridge _**br0**_ exists. 
 
-网桥配置成功后，Installer会根据前述通讯域生成配置信息并配置好Polkit权限，由于Cell服务是自动发现并加入集群，无需为Cell设置任何地址信息。
+Bridge configuration will skip if the device already exists.
 
-## 启动服务
+When the bridge omits, the installer will select an interface to build the bridge.if multiple interfaces available, the installer will prompt to choose a proper one.
 
-所有模块安装好之后，需要至少启动一个FrontEnd、一个Core和一个Cell服务平台才能正常工作，_**请牢记正常启动顺序应当首先启动Core模块**_。
+The Installer will prompt to enter "yes" for final confirmation before building the bridge otherwise the process will terminate.
 
-Nano模块统一使用 "<模块名> start"方式在命令行启动，此外还支持stop指令停止服务，status指令检查运行状态和halt指令强制终止服务。
+After the bridge configured, the installer generates domain configuration and enable the Polkit privilege. 
 
-假设Nano使用默认路径/opt/nano安装
+Since the Cell service automatically discovers and joins the cluster, there is no need to configure any address about the Cell.
+
+## Start Services
+
+After all modules installed, a working Nano platform requires at least one running instance of each service, including FrontEnd, Core, and Core. 
+
+_**Please keep in mind that start the Core module first.**_
+
+All of the Nano modules can start using the command line like: <module_name> start 
+
+other usages:
+
+```
+stop: stopping the service
+status: checking the running status
+halt: terminating the service
+```
+
+Assume the Nano installed in the default path /opt/nano
 
 ```
 $cd /opt/nano/core
@@ -117,25 +125,27 @@ $ cd ../frontend
 $./frontend start
 ```
 
-模块如果启动成功会在当前console输出成功信息，如果失败也有错误提示，同时模块还会在当前运行路径下生成log日志文件路径，用于问题排查。
+The module will print success information on the console if starting successfully, or an error message will print.The module also generates a log file in the current path for troubleshooting.
 
-当所有模块都成功启动之后，打开浏览器输入前面设置的FrontEnd提供的Web页面地址（启动成功的Console信息也有提示），比如172.16.8.6:5870，就可以开始使用Web进行云平台管理了。
+After all the service running, open the browser and enter the Web page address prompted on the FrontEnd console, like 172.16.8.6:5870, you can begin managing your Nano platform via web portal now.
 
-## 初始化云平台
+## Initialize the Nano platform
 
-在浏览器中打开Nano管理门户，初始化计算资源池并创建你的第一个云主机实例。
+Open the Nano Administration Portal in your browser, initialize the computing resource pool and create your first cloud instance.
 
-1. "compute pool" => "add cell", 从列表中选择未加入资源池的资源节点(Cell)，添加成功并返回资源池。
+1. "compute pool" => "add cell", select unallocated resource node (Cell) from the list, and add it and go back to the resource pool.
 
-2. "compute pool" => "cells", 确保有Cell节点处于在线状态。
+2. "compute pool" => "cells", make sure that the Cell node is online.
 
-3. "compute pool" => "create instance", 设置云主机实例参数并进行创建。
+3. "compute pool" => "create instance",  choose specifications and create your first instance.
 
-4. "compute pool" => "instances", 启动实例，并通过集成Web管理终端对云主机进行监控。
+4. "compute pool" => "instances", try start instance, monitor via integrated remote control page.
 
-当成功创建你的第一个空白云主机之后，你可以上传一个ISO文件，为你的云主机安装操作系统；或者开始通过磁盘镜像构建你的云主机模板，为批量克隆云主机做准备；或者添加新的物理节点，扩展你的可用资源。通过Web门户，你可以完成全部的平台管理工作。
+After successfully creating your first instance, you can upload an ISO file to install the operating system on your virtual machine; or build a template using the disk image, prepare for batch cloning instances; or add new physical nodes to expand your available resources.
 
-上述流程可以参考 视频 [三分钟搭建你的私有云](https://www.nanos.cloud/zh-cn/demo.html) 的全流程演示
+You can get all manage work done via the web portal.
+
+The above process can refer to the video: [Build your private cloud in 3 minutes] (https://www.nanos.cloud/en-us/demo.html) for the full process demonstration.
 
 ## 手动安装
 
