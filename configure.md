@@ -147,8 +147,8 @@ You can get all manage work done via the web portal.
 
 The above process can refer to the video: [Build your private cloud in 3 minutes] (https://www.nanos.cloud/en-us/demo.html) for the full process demonstration.
 
-## 手动安装
+## Manual Installation
 
-对于有经验的用户，也可以选择直接把模块二进制文件安装到指定位置，并直接配置模块参数以获得更高的灵活性。
+For experienced users, you can also install the binary executable directly to a specified location and modify the configure files for greater flexibility.
 
-每个模块独立的参数配置详见： [[Core安装与配置]] | [[Cell安装与配置]] | [[FrontEnd安装与配置]]
+For detailed configure defines of each module, see: [[configure_core]] [[configure cell]] [[configure frontend]]
