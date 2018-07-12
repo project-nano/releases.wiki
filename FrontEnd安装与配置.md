@@ -22,14 +22,18 @@ FrondEnd模块的默认安装路径为/opt/nano/frontend
 
 ## 配置文件
 
-配置文件均保存在模块的FrondEnd路径下，采用json格式保存
+配置文件均保存在模块的FrondEnd路径下，采用JSON格式保存
 
 ### 服务配置
 
 配置文件名：frontend.cfg
 
 参数：
-"address"：Web监听地址，ipv4格式字符串
-"port"：Web监听端口，整型
-"service_host"：REST API服务地址，ipv4格式字符串
-"service_port"：REST API服务端口，整型
+
+* "**address**"：Web监听地址，ipv4格式字符串
+
+* "**port**"：Web监听端口，整型
+
+* "**service_host**"：REST API服务地址，ipv4格式字符串
+
+* "**service_port**"：REST API服务端口，整型

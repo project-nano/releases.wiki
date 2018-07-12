@@ -16,7 +16,7 @@ Cell模块的默认安装路径为/opt/nano/cell
 
 ## 配置文件
 
-配置文件均保存在cell模块的config路径下，采用json格式保存
+配置文件均保存在cell模块的config路径下，采用JSON格式保存
 
 ### 域配置
 
@@ -24,10 +24,10 @@ Cell模块的默认安装路径为/opt/nano/cell
 
 参数：
 
-"domain"：通讯域名，字符串，不允许空格和特殊字符
+* "**domain**"：通讯域名，字符串，不允许空格和特殊字符
 
-"group_address"：组播地址，ipv4格式字符串
+* "**group_address**"：组播地址，ipv4格式字符串
 
-"group_port"：组播端口，整型
+* "**group_port**"：组播端口，整型
 
 含义详见 [[通讯与组网]]
