@@ -151,4 +151,4 @@ The above process can refer to the video: [Build your private cloud in 3 minutes
 
 For experienced users, you can also install the binary executable directly to a specified location and modify the configure files for greater flexibility.
 
-For detailed configure defines of each module, see: [[configure-core]] [[configure-cell]] [[configure-frontend]]
+For detailed configure defines of each module, see: [[configure-core]] | [[configure-cell]] | [[configure-frontend]]
