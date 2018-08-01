@@ -131,15 +131,17 @@ After all the service running, open the browser and enter the Web page address p
 
 ## Initialize the Nano platform
 
-Open the Nano Administration Portal in your browser, initialize the computing resource pool and create your first cloud instance.
+Open the Nano Administration Portal in your browser, initialize the computing resource pool and create your first cloud instance. Download a prebuild disk image from [here](https://nanos.cloud/en-us/download.html), and upload to Nano to save installing time.
 
-1. "compute pool" => "add cell", select unallocated resource node (Cell) from the list, and add it and go back to the resource pool.
+1. "images"=>"upload", upload the disk image you downloaded from our site.
 
-2. "compute pool" => "cells", make sure that the Cell node is online.
+2. "compute pool" => "add cell", select unallocated resource node (Cell) from the list, and add it and go back to the resource pool.
 
-3. "compute pool" => "create instance",  choose specifications and create your first instance.
+3. "compute pool" => "cells", make sure that the Cell node is online.
 
-4. "compute pool" => "instances", try start instance, monitor via integrated remote control page.
+4. "compute pool" => "create instance",  choose specifications and select uploaded image in "System Image" menu, clone your first instance.
+
+5. "compute pool" => "instances", try start instance, monitor via integrated remote control page.Check if everything is OK.
 
 After successfully creating your first instance, you can upload an ISO file to install the operating system on your virtual machine; or build a template using the disk image, prepare for batch cloning instances; or add new physical nodes to expand your available resources.
 
